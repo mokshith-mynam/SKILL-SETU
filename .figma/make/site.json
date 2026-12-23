@@ -1,0 +1,10 @@
+{
+  "description": "Connects customers with skilled workers through a digital assistant, helping customers find services and workers discover job opportunities.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --color-ink: #172b23;
+  --color-muted: #51645a;
+  --color-brand: #146443;
+  --color-line: #36655735;
+  --color-paper: #edf7f3;
+  --color-glass: #ffffff88;
+  --color-field: #f9fffd;
+  --color-tint: #d1ecdfba;
+  --color-edge: #ffffffd9;
+  --color-action: #146443;
+  --color-action-hover: #0e5135;
+  --color-on-action: #ffffff;
+  --color-danger: #a02e28;
+  --color-warn: #684500;
+  --color-warn-fill: #fff1cd;
+  --shadow-frost: inset 0 1px 0 var(--color-edge), 0 12px 36px -24px #244e4866;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+    --canvas: #edf5f5;
+    --glow-mint: #a8e4cd;
+    --glow-violet: #dbd4fb;
+    --glow-blue: #c5e7f0;
+    --grain: #4067621c;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+    --canvas: #101920;
+    --glow-mint: #194c43;
+    --glow-violet: #332956;
+    --glow-blue: #173b50;
+    --grain: #bacade21;
+    --color-ink: #ecf8f5;
+    --color-muted: #bacdca;
+    --color-brand: #9ee7c7;
+    --color-line: #b4e3d43b;
+    --color-paper: #1a3034;
+    --color-glass: #1c2c35b3;
+    --color-field: #18292f;
+    --color-tint: #2c5a50a3;
+    --color-edge: #c3f5e43d;
+    --color-action: #a2e9c8;
+    --color-action-hover: #bff4db;
+    --color-on-action: #12392d;
+    --color-danger: #ffaba7;
+    --color-warn: #ffe0a6;
+    --color-warn-fill: #49361f;
+    --shadow-frost: inset 0 1px 0 var(--color-edge), 0 16px 42px -22px #060b11cf;
+  }
+
+  body {
+    @apply font-sans text-ink;
+    background:
+      radial-gradient(circle, var(--grain) 0.7px, transparent 1px) 0 0 / 19px 19px,
+      radial-gradient(ellipse at 8% 5%, var(--glow-mint), transparent 52%),
+      radial-gradient(ellipse at 97% 38%, var(--glow-violet), transparent 52%),
+      radial-gradient(ellipse at 36% 108%, var(--glow-blue), transparent 60%),
+      var(--canvas);
+    background-attachment: fixed;
+  }
+  button:not(:disabled) { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
